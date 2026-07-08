@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <h1 class="text-center mb-4"><%= recipe.strMeal %> Recipe
+</h1>
+
+<% if (recipe) { %>
+
+<div class="card" style="width:22rem;">
+
+    <img src="<%= recipe.strMealThumb %>" class="card-img-top" style="height:340px; object-fit:cover;">
+    <div class="card-body">
+        <h3>Category</h3>
+        <p><%= recipe.strCategory %></p>
+        <h3>Area</h3>
+        <p><%= recipe.strArea %></p>
+        <h3>Country</h3>
+        <p><%= recipe.strCountry %></p>
+        <h3>Ingredients</h3>
+        <ul class="list-group list-group-flush mb-3">
+            <% for(let i = 1; i <= 20; i++) { %>
+              <% if(recipe[`strIngredient${i}`]) { %>
+               <li class="list-group-item">
+               <%= recipe[`strIngredient${i}`] %>
+                </li>
+
+                <% } %>
+
+            <% } %>
+
+        </ul>
+
+        <h3>Instructions</h3>
+        <p>
+            <%= recipe.strInstructions %>
+        </p>
+    </div>
+</div>
+
+<% } %>
+
+</div>
+</body>
+</html>
