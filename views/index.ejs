@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="/styles/style.css">
     <title>Favorite Recipe</title>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
+  <main class="flex-grow-1">
     <h1 class="heading justify-content-center align-items-center d-flex mt-3 mb-4">Recipe Finder</h1>
          <form action="/search" method="POST">
         <div class="d-flex justify-content-center align-items-center gap-2">
@@ -56,22 +57,23 @@
 
 </div>
   
-<div class="container d-flex justify-content-center align-items-center ">
-
-  <% if (meals) { %>
+<div class="container d-flex justify-content-center align-items-center">
+<% if (meals && isSerach) { %>
 
     <div class="row justify-content-center">
 
       <% meals.forEach(e => { %>
 
-        <div class="col-md-4 mt-4 d-flex justify-content-center">
+        <div class="col-auto mt-4 d-flex justify-content-center">
 
           <div class="card" style="width: 18rem;">
             <img src="<%= e.strMealThumb %>" class="card-img-top">
 
             <div class="card-body">
               <h5 class="card-title"><%= e.strMeal %></h5>
-              <a href="/recipes/<%= e.idMeal %>" class="btn btn-primary">View dishes</a>
+              <a href="/recipe/<%= e.idMeal %>" class="btn btn-primary">
+                View Recipe
+              </a>
             </div>
 
           </div>
@@ -85,6 +87,7 @@
   <% } %>
 
 </div>
+</main>
  <!-- Footer Section -->
 <footer class="container-fluid d-flex justify-content-between align-items-center py-3 mt-4 border-top p-5">
     <span class="text-body-secondary">© 2026 codeWithabbas</span>

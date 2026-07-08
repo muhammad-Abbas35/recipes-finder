@@ -16,7 +16,8 @@ app.get('/', async (req,res)=>{
         res.render('index',{
            categories: result.data.categories,
            meals:null,
-           message: ""
+           message: "",
+           isSerach:false,
         })        
     }
     catch(erorr)
@@ -26,27 +27,31 @@ app.get('/', async (req,res)=>{
     }
 })
 app.post("/search", async (req, res) => {
+
     const recipe = req.body.meal;
 
     try {
         const result = await axios.get(API_URL + `/search.php?s=${recipe}`);
         const categoryResult = await axios.get(API_URL + "/categories.php");
+        
 
         if (result.data.meals === null) {
             return res.render("index", {
-                categories: categoryResult.data.categories,
+                categories: null,
                 meals: null,
-                message: "No recipes found."
+                message: "No recipes found.",
+                isSerach: true,
             });
         }
-
         res.render("index", {
-            categories: categoryResult.data.categories,
+            categories: null,
             meals: result.data.meals,
-            message: ""
+            message: "",
+            isSerach: true
         });
 
-    } catch (error) {
+    } 
+    catch (error) {
         console.log(error);
         res.status(500).send("Something went wrong");
     }
