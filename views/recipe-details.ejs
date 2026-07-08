@@ -8,76 +8,63 @@
     <title>Document</title>
 </head>
 <body>
-<div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center">
+<div class="container py-4">
 
     <% if (recipe) { %>
-
-
     <h1 class="text-center mb-4">
         <%= recipe.strMeal %> Recipe
     </h1>
-    <div class="card" style="width:60rem;">
 
-        <img src="<%= recipe.strMealThumb %>"
-             class="card-img-top"
-             style="height:540px;">
+    <div class="card w-100 mx-auto" style="max-width:60rem;">
+        <img
+            src="<%= recipe.strMealThumb %>"
+            class="card-img-top img-fluid"
+            style="max-height:500px; object-fit:cover;"
+            alt="<%= recipe.strMeal %>"
+        >
 
         <div class="card-body">
-
             <h3>Category</h3>
             <p><%= recipe.strCategory %></p>
-
             <h3>Area</h3>
             <p><%= recipe.strArea %></p>
-
             <h3>Country</h3>
             <p><%= recipe.strCountry %></p>
-
             <h3>Ingredients</h3>
-
             <ul class="list-group list-group-flush mb-3">
                 <% for(let i = 1; i <= 20; i++) { %>
-
                     <% if(recipe[`strIngredient${i}`]) { %>
-
                         <li class="list-group-item">
                             <%= recipe[`strIngredient${i}`] %>
                         </li>
-
                     <% } %>
-
                 <% } %>
             </ul>
-
             <h3>Instructions</h3>
-
             <p>
                 <%= recipe.strInstructions %>
             </p>
-
         </div>
-
     </div>
 
     <% } %>
-
 </div>
 
-</div>
- <!-- Footer Section -->
-<footer class="container-fluid d-flex justify-content-between align-items-center py-3 mt-4 border-top p-5">
-    <span class="text-body-secondary">© 2026 codeWithabbas</span>
+<!-- Footer -->
+<footer class="container-fluid d-flex justify-content-between align-items-center py-3 mt-4 border-top">
 
+    <span class="text-body-secondary">
+        © 2026 codeWithabbas
+    </span>
     <div>
         <a class="text-body-secondary me-3" href="https://github.com/muhammad-Abbas35">
             <i class="bi bi-github fs-4"></i>
         </a>
-
         <a class="text-body-secondary" href="https://www.linkedin.com/in/muhammad-abbas35/">
             <i class="bi bi-linkedin fs-4"></i>
         </a>
     </div>
+
 </footer>
-  <!-- Footer End -->
 </body>
 </html>
